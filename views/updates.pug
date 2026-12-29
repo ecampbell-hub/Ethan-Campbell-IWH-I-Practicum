@@ -1,0 +1,22 @@
+doctype html
+html
+
+  head 
+    title= title
+    meta(name="viewport" content='width=device-width, initial-scale=1.0')
+    link(rel='stylesheet' href='/css/style.css')
+  body
+    a(href="/") Return to the homepage
+    h1 Add a Student
+    form(action="/update-cobj" method="POST")
+     label(for="name") Name
+     input#name(type="text" name="name")
+
+     label(for="major") Major
+     input#major(type="text" name="major")
+
+     label(for="favorite_course") Favorite Course
+     input#favorite_course(type="text" name="favorite_course")
+
+     button(type="submit") Submit
+
