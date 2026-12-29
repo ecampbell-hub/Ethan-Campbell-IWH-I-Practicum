@@ -1,0 +1,21 @@
+doctype html
+html
+  head
+    title= title
+    meta(name="viewport" content='width=device-width, initial-scale=1.0')
+    link(rel='stylesheet' href='/css/style.css')
+  body
+    a(href="/update-cobj") Add to this table
+    h1 Students
+    table
+      thead
+        tr
+          th Name
+          th Major
+          th Favorite Course
+      tbody
+        each student in data
+          tr
+            td= student.properties.name
+            td= student.properties.major
+            td= student.properties.favorite_course
