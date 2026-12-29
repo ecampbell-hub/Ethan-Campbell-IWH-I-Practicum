@@ -23,7 +23,27 @@ app.get('/update-cobj', (req, res) => {
 
 // TODO: ROUTE 3 - Create a new app.post route for the custom objects form to create or update your custom object data. Once executed, redirect the user to the homepage.
 
-// * Code for Route 3 goes here
+app.post('/update-cobj', async (req, res) => {
+    const update = {
+        properties: {
+            "name": req.body.name,
+            "major": req.body.major,
+            "favorite_course": req.body.favorite_course
+        }
+    }
+    const createStudent = 'https://api.hubapi.com/crm/v3/objects/2-75787260';
+    const headers = {
+        Authorization: `Bearer ${PRIVATE_APP_ACCESS}`,
+        'Content-Type': 'application/json'
+    };
+
+    try {
+        await axios.post(createStudent, update, { headers } );
+        res.redirect('/');
+    } catch(err) {
+        console.error(err.response?.data || err.message);
+    }
+});
 
 /** 
 * * This is sample code to give you a reference for how you should structure your calls. 
